@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Robina, On Every Exam Day</title>
+  <style>
+    :root{
+      --bg:#0c1118;
+      --bg2:#111a23;
+      --bg3:#1a2430;
+      --glass:rgba(255,255,255,.08);
+      --glass-2:rgba(255,255,255,.12);
+      --line:rgba(255,255,255,.14);
+      --text:#f8f7f4;
+      --muted:#d7d2cb;
+      --soft:#b5afa7;
+      --rose:#d8b4a0;
+      --rose-2:#e9cbbd;
+      --gold:#f3e0b8;
+      --mist:#c7d4df;
+      --shadow:0 26px 80px rgba(0,0,0,.30);
+      --radius-xl:34px;
+      --radius-lg:26px;
+      --radius-md:18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(233,203,189,.10), transparent 0 22%),
+        radial-gradient(circle at 88% 12%, rgba(199,212,223,.08), transparent 0 24%),
+        radial-gradient(circle at 50% 100%, rgba(243,224,184,.07), transparent 0 22%),
+        linear-gradient(165deg, var(--bg), var(--bg2) 55%, var(--bg3));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    .mist, .mist::before, .mist::after{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      content:"";
+    }
+
+    .mist{
+      background:
+        radial-gradient(circle at 8% 24%, rgba(255,255,255,.85) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 22% 76%, rgba(255,255,255,.55) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 45% 20%, rgba(255,255,255,.75) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 68% 28%, rgba(255,255,255,.8) 0 1.1px, transparent 1.7px),
+        radial-gradient(circle at 78% 62%, rgba(255,255,255,.65) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 92% 16%, rgba(255,255,255,.7) 0 1px, transparent 1.6px);
+      opacity:.55;
+      animation:drift 22s linear infinite;
+    }
+
+    .mist::before{
+      background:
+        radial-gradient(circle at 15% 100%, rgba(255,255,255,.05), transparent 16%),
+        radial-gradient(circle at 90% 88%, rgba(255,255,255,.06), transparent 18%),
+        radial-gradient(circle at 50% 0%, rgba(233,203,189,.08), transparent 24%);
+      filter:blur(32px);
+      animation:floatSoft 16s ease-in-out infinite alternate;
+    }
+
+    .mist::after{
+      background:
+        radial-gradient(circle at 18% 18%, rgba(216,180,160,.08), transparent 20%),
+        radial-gradient(circle at 82% 14%, rgba(199,212,223,.08), transparent 20%);
+      filter:blur(48px);
+      animation:floatSoftB 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+    @keyframes floatSoft{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+    @keyframes floatSoftB{from{transform:translateY(0)}to{transform:translateY(12px)}}
+
+    .wrap{
+      width:min(1120px, 92vw);
+      margin:0 auto;
+      padding:24px 0 90px;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      border-radius:40px;
+      padding:22px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(16px);
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      width:340px;
+      height:340px;
+      right:-100px;
+      top:-140px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(233,203,189,.16), transparent 70%);
+      filter:blur(8px);
+    }
+
+    .top-strip{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.07);
+      color:var(--muted);
+      font-size:.9rem;
+      backdrop-filter:blur(8px);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    .hero-copy{
+      padding:6px 6px 4px;
+    }
+
+    .eyebrow{
+      color:var(--rose-2);
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:.82rem;
+      font-weight:800;
+      margin-bottom:12px;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(2.6rem, 7vw, 5rem);
+      line-height:.93;
+      letter-spacing:-.05em;
+      text-wrap:balance;
+    }
+
+    .intro{
+      margin:18px 0 0;
+      max-width:640px;
+      line-height:1.9;
+      color:var(--muted);
+      font-size:1.04rem;
+    }
+
+    .heart-note{
+      margin-top:18px;
+      padding:16px 18px;
+      border-radius:22px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      color:#f5efe8;
+      line-height:1.85;
+    }
+
+    .video-shell{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      border-radius:32px;
+      padding:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.14);
+      min-height:100%;
+    }
+
+    .video-frame{
+      position:relative;
+      border-radius:26px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.04);
+      min-height:280px;
+    }
+
+    video{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;
+      background:#0b0f15;
+    }
+
+    .video-placeholder{
+      min-height:280px;
+      display:grid;
+      place-items:center;
+      padding:20px;
+      text-align:center;
+      color:var(--soft);
+      line-height:1.8;
+    }
+
+    .video-note{
+      color:var(--muted);
+      line-height:1.75;
+      font-size:.97rem;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:28px 4px 14px;
+      font-weight:800;
+      font-size:1.08rem;
+      color:#f6efe8;
+      letter-spacing:.01em;
+    }
+
+    .section-title::before{
+      content:"";
+      width:42px;
+      height:2px;
+      border-radius:999px;
+      background:linear-gradient(90deg, var(--rose), var(--gold));
+    }
+
+    .two-grid{
+      display:grid;
+      grid-template-columns:.86fr 1.14fr;
+      gap:18px;
+    }
+
+    .card{
+      border-radius:30px;
+      padding:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.13);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+    }
+
+    .hands-wrap{
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hands-wrap::after{
+      content:"Always with you";
+      position:absolute;
+      left:16px;
+      bottom:16px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(12,17,24,.64);
+      border:1px solid rgba(255,255,255,.14);
+      color:#fff6ef;
+      font-size:.88rem;
+      letter-spacing:.04em;
+      backdrop-filter:blur(10px);
+    }
+
+    .hands{
+      width:100%;
+      display:block;
+      border-radius:24px;
+      min-height:280px;
+      object-fit:cover;
+      background:rgba(255,255,255,.05);
+    }
+
+    .support-copy{
+      color:var(--muted);
+      line-height:1.86;
+      font-size:1rem;
+    }
+
+    .support-copy strong{
+      color:#fff7ef;
+    }
+
+    .dua-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:16px;
+    }
+
+    .dua-card{
+      border-radius:26px;
+      padding:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:var(--shadow);
+    }
+
+    .dua-title{
+      margin:0 0 10px;
+      color:var(--rose-2);
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-size:.78rem;
+      font-weight:900;
+    }
+
+    .arabic{
+      margin:0 0 10px;
+      font-size:1.45rem;
+      line-height:2;
+      color:#fff7e8;
+    }
+
+    .translation{
+      margin:0;
+      color:var(--muted);
+      line-height:1.8;
+      font-size:.96rem;
+    }
+
+    .count-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .count-box{
+      padding:14px 10px;
+      border-radius:18px;
+      text-align:center;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .count-box strong{
+      display:block;
+      font-size:1.55rem;
+    }
+
+    .count-box span{
+      display:block;
+      margin-top:4px;
+      color:var(--soft);
+      font-size:.86rem;
+    }
+
+    .next-exam-note{
+      margin-top:14px;
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    .exam-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:18px;
+    }
+
+    .exam-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:30px;
+      padding:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.13);
+      box-shadow:var(--shadow);
+      transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+
+    .exam-card::before{
+      content:"";
+      position:absolute;
+      inset:0 0 auto 0;
+      height:4px;
+      background:linear-gradient(90deg, var(--rose), var(--gold), var(--mist));
+    }
+
+    .exam-card:hover{
+      transform:translateY(-3px);
+      border-color:rgba(255,255,255,.18);
+      box-shadow:0 24px 72px rgba(0,0,0,.34);
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    .date{
+      color:var(--soft);
+      font-size:.95rem;
+      margin-bottom:6px;
+    }
+
+    .subject{
+      font-size:1.32rem;
+      font-weight:900;
+      line-height:1.18;
+      color:white;
+      letter-spacing:-.02em;
+    }
+
+    .status{
+      flex-shrink:0;
+      padding:9px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--muted);
+      font-size:.82rem;
+      font-weight:800;
+    }
+
+    .small-note{
+      margin-top:12px;
+      color:var(--muted);
+      line-height:1.78;
+      font-size:.97rem;
+    }
+
+    .btn-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+      border-radius:16px;
+      padding:12px 16px;
+      font-weight:800;
+      font-size:.94rem;
+      color:#ffffff;
+      transition:transform .2s ease, opacity .2s ease;
+      box-shadow:0 12px 28px rgba(0,0,0,.22);
+    }
+
+    button:hover{transform:translateY(-1px)}
+
+    .primary{
+      background:linear-gradient(135deg, #bf8f78, #c9bca8);
+      color:#111;
+    }
+
+    .secondary{
+      background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.14);
+      color:#fff;
+    }
+
+    .message{
+      display:none;
+      margin-top:16px;
+      border-radius:22px;
+      padding:18px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.13);
+      color:#fcf8f2;
+      line-height:1.9;
+    }
+
+    .message.show{display:block; animation:fade .35s ease}
+
+    .message-title{
+      font-weight:900;
+      color:var(--rose-2);
+      margin-bottom:8px;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      font-size:.8rem;
+    }
+
+    .final-card p, .footer-note{
+      color:var(--muted);
+      line-height:1.85;
+    }
+
+    .final-card strong{color:#fff8ef}
+
+    .footer-note{
+      text-align:center;
+      margin-top:24px;
+      font-size:.94rem;
+    }
+
+    @keyframes fade{
+      from{opacity:0; transform:translateY(8px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    @media (max-width:920px){
+      .hero-grid,.two-grid,.dua-grid,.exam-grid{grid-template-columns:1fr}
+    }
+
+    @media (max-width:680px){
+      .wrap{width:min(96vw, 1120px)}
+      .hero{padding:16px}
+      h1{font-size:clamp(2.2rem, 12vw, 3.8rem)}
+      .count-grid{grid-template-columns:repeat(2,1fr)}
+      .top{flex-direction:column}
+      .status{align-self:flex-start}
+      .hero,.card,.dua-card,.exam-card{border-radius:24px}
+      .video-frame,.hands{border-radius:20px}
+      .video-frame{min-height:220px}
+      .video-shell{padding:12px}
+      .btn-row button{flex:1 1 100%; width:100%}
+      .message{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="mist"></div>
+  <div class="wrap">
+    <section class="hero">
+      <div class="top-strip">
+        <div class="tag">For Robina</div>
+        <div class="tag">Opens by your local phone time</div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Dear Robina,</div>
+          <h1>I am with you<br>before every paper,<br>inside every prayer.</h1>
+          <p class="intro">
+            My love, I made this for your exam days so that whenever your heart feels heavy, you can come here and feel me close to you.
+            I may not be sitting beside you physically, but I am still with you in every nervous breath, every quiet dua, every page you turn, and every step you take toward that exam room.
+          </p>
+          <div class="heart-note">
+            You are not walking through these days alone. I am with you in my prayers, with you in my heart, and with you in every hope I carry for your success.
+            When you feel pressure, read my words slowly and remember this: your hand is still in mine, your heart is still loved deeply, and your Safeer is still standing with you through all of it.
+          </div>
+        </div>
+
+        <div class="video-shell">
+          <div class="video-frame" id="videoHolder">
+            <video controls playsinline preload="metadata">
+              <source src="Video.mov" type="video/quicktime">
+              <source src="Video.mov" type="video/mp4">
+              <div class="video-placeholder">Your browser could not load the video automatically.<br>Keep <strong>Video.mov</strong> in the same folder as this HTML file.</div>
+            </video>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title">Your strength, held in one picture</div>
+    <section class="two-grid">
+      <div class="card hands-wrap">
+        <img class="hands" src="2026-03-29 09-15-19 (2).jpeg" alt="A photo of your hands together" />
+      </div>
+      <div class="card">
+        <div class="eyebrow">A quiet reminder</div>
+        <div class="support-copy">
+          <strong>This picture is here for a reason.</strong> It is not only a memory. It is a feeling. It is closeness. It is reassurance.
+          On the days when your chest feels tight and the pressure starts speaking too loudly, look at this and remember that love can still steady a heart.
+          <br><br>
+          Let this be your small moment of strength before every exam. Our hands say what my words keep trying to say: <strong>you are loved, you are supported, and you do not have to carry these days by yourself.</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title">Three duas for your exam days</div>
+    <section class="dua-grid">
+      <article class="dua-card">
+        <p class="dua-title">Dua one</p>
+        <p class="arabic">رَبِّ زِدْنِي عِلْمًا</p>
+        <p class="translation"><strong>Meaning:</strong> My Lord, increase me in knowledge.</p>
+      </article>
+      <article class="dua-card">
+        <p class="dua-title">Dua two</p>
+        <p class="arabic">اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا</p>
+        <p class="translation"><strong>Meaning:</strong> O Allah, nothing is easy except what You make easy.</p>
+      </article>
+      <article class="dua-card">
+        <p class="dua-title">Dua three</p>
+        <p class="arabic">حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ</p>
+        <p class="translation"><strong>Meaning:</strong> Allah is sufficient for me. There is no god but Him. In Him I place my trust.</p>
+      </article>
+    </section>
+
+    <div class="section-title">Countdown to the next exam</div>
+    <section class="card">
+      <div class="count-grid">
+        <div class="count-box"><strong id="days">0</strong><span>Days</span></div>
+        <div class="count-box"><strong id="hours">0</strong><span>Hours</span></div>
+        <div class="count-box"><strong id="mins">0</strong><span>Minutes</span></div>
+        <div class="count-box"><strong id="secs">0</strong><span>Seconds</span></div>
+      </div>
+      <div class="next-exam-note" id="nextExamText"></div>
+    </section>
+
+    <div class="section-title">Your letters for each exam</div>
+    <section class="exam-grid" id="examGrid"></section>
+
+    <div class="section-title">After the last exam</div>
+    <section class="card final-card" id="finalCard">
+      <div id="finalLockedState">
+        <p><strong>This final letter is waiting for you.</strong></p>
+        <p id="finalUnlockText">It will open for you after your last exam is over.</p>
+      </div>
+      <div id="finalOpenState" style="display:none;">
+        <p><strong>My love, when the final paper is over, I want you to come back here and breathe.</strong></p>
+        <p>You will have carried so much by then. Pressure, tiredness, overthinking, quiet fear, and all the effort nobody else fully saw. But I saw it. I know how hard these days can feel on your heart.</p>
+        <p>So when it is finally over, I do not want your first feeling to be emptiness. I want it to be warmth. I want it to be relief. I want it to be my love wrapping itself around your tired heart and telling you how deeply proud I am of you.</p>
+        <p>No exam can measure your worth. No paper can define your beauty, your softness, your effort, your intelligence, or your heart. You are already precious long before results, and you will still be precious long after them.</p>
+      </div>
+    </section>
+
+    <p class="footer-note">Each letter opens by your own local phone time and stays open forever after that.</p>
+  </div>
+
+  <script>
+    const STORAGE_PREFIX = 'robina_exam_unlock_';
+    const FINAL_STORAGE_KEY = 'robina_final_unlock';
+
+    const exams = [
+      {
+        date: '2026-04-22',
+        day: 'Wednesday',
+        subject: 'Ethics and Islamic Studies',
+        before: `My beautiful Robina, today I want your heart to feel calm before anything else. This paper carries both knowledge and values, so walk in with sincerity, steadiness, and trust in yourself. You do not need to know everything perfectly. You only need to breathe, read carefully, and answer with a clear heart. I am with you in every quiet prayer today, and I believe in you more than you know.`,
+        after: `My love, whether this paper felt smooth or difficult, it is behind you now. Be gentle with yourself. You showed up and you gave your effort. That already means something beautiful. Leave the exam room with your dignity, your softness, and your courage still intact.`
+      },
+      {
+        date: '2026-04-23',
+        day: 'Thursday',
+        subject: 'ICT',
+        before: `Today is the day for your smart mind to shine. If anything looks confusing at first, do not let it scare you. Slow down, break it into small parts, and trust the way your mind works. You are more capable than your fear tries to tell you. Stay calm, stay clear, and let your confidence be quiet but strong.`,
+        after: `Another paper is done, my girl. I hope you feel a little lighter now. Protect your energy, rest your mind, and do not replay every small detail too much. You gave what you could, and I am proud of that.`
+      },
+      {
+        date: '2026-04-24',
+        day: 'Friday',
+        subject: 'English',
+        before: `Your words already carry beauty, and today I want you to trust them. Read with focus, write with calmness, and let your natural flow come out without too much pressure. You have a softness in your expression and a strength in your mind. Let both of them help you today.`,
+        after: `English is now behind you. Whatever happened inside that room has passed, and I want your heart to feel a little more free tonight. I am still beside you in all the exams still to come, and I am still proud of every effort you make.`
+      },
+      {
+        date: '2026-04-27',
+        day: 'Monday',
+        subject: 'Financial Accounting',
+        before: `One number at a time. One line at a time. One question at a time. Do not let the whole exam feel bigger than you. Stay organised and patient. Calmness will help you more than panic ever could. You can work through this paper step by step, and I know you have the strength to do that.`,
+        after: `My love, you made it through one of the heavier ones. That matters. I know it takes energy to keep carrying yourself through stressful days like this. So please be soft with yourself now. You deserve rest too.`
+      },
+      {
+        date: '2026-04-28',
+        day: 'Tuesday',
+        subject: 'Intro to Business',
+        before: `Look how far you have already come. Today I want you to walk in with quiet confidence. Even if your heart races, let your face stay calm and your thoughts stay steady. Focus only on the question in front of you. You do not have to carry the whole paper at once.`,
+        after: `Another exam has passed, and that means another proof of your strength. Maybe you do not always see it, but I do. You keep going even under pressure, and that is something deeply beautiful about you.`
+      },
+      {
+        date: '2026-05-04',
+        day: 'Monday',
+        subject: 'Economics',
+        before: `Final exam, my love. This is the last stretch. Do not meet this day with doubt. Meet it with courage. You have already carried so much, and now you are near the end. Keep your heart steady, trust your preparation, and finish with all the strength that lives inside you. I am so proud of you.`,
+        after: `It is over now, my beautiful girl. Really breathe. Let your shoulders fall. Let your heart rest. I wish I could be there to hold you and tell you face to face how proud I am of you. Whatever comes later, today you completed something difficult with courage, and that makes me love and admire you even more.`
+      }
+    ];
+
+    const FINAL_UNLOCK_AT = new Date(2026, 4, 4, 13, 0, 0, 0);
+    const examGrid = document.getElementById('examGrid');
+
+    function formatDateReadable(dateStr){
+      const [year, month, day] = dateStr.split('-').map(Number);
+      const d = new Date(year, month - 1, day, 12, 0, 0, 0);
+      return d.toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' });
+    }
+
+    function examUnlockTime(dateStr){
+      const [year, month, day] = dateStr.split('-').map(Number);
+      return new Date(year, month - 1, day, 0, 1, 0, 0);
+    }
+
+    function saveUnlock(key){
+      try { localStorage.setItem(key, 'true'); } catch (e) {}
+    }
+
+    function hasUnlock(key){
+      try { return localStorage.getItem(key) === 'true'; } catch (e) { return false; }
+    }
+
+    function isExamUnlocked(exam){
+      const key = STORAGE_PREFIX + exam.date;
+      if (hasUnlock(key)) return true;
+      if (new Date() >= examUnlockTime(exam.date)) {
+        saveUnlock(key);
+        return true;
+      }
+      return false;
+    }
+
+    function isFinalUnlocked(){
+      if (hasUnlock(FINAL_STORAGE_KEY)) return true;
+      if (new Date() >= FINAL_UNLOCK_AT) {
+        saveUnlock(FINAL_STORAGE_KEY);
+        return true;
+      }
+      return false;
+    }
+
+    function statusLabel(unlocked, isToday){
+      if (unlocked && isToday) return 'Open today';
+      if (unlocked) return 'Opened forever';
+      return 'Locked';
+    }
+
+    function helperText(unlocked, exam, isToday){
+      if (unlocked && isToday) return `Today is your day for ${exam.subject}. Your letter is now open for you.`;
+      if (unlocked) return `This letter opened on ${formatDateReadable(exam.date)} and will stay open forever.`;
+      return `This letter will open on ${formatDateReadable(exam.date)} at 00:01 on your local phone time.`;
+    }
+
+    function buildCards(){
+      const now = new Date();
+      examGrid.innerHTML = '';
+      exams.forEach((exam, i) => {
+        const unlocked = isExamUnlocked(exam);
+        const unlockTime = examUnlockTime(exam.date);
+        const isToday = now >= unlockTime && now < new Date(unlockTime.getFullYear(), unlockTime.getMonth(), unlockTime.getDate() + 1, 0, 0, 0, 0);
+        const defaultTitle = unlocked ? 'Before exam' : 'Locked';
+        const defaultBody = unlocked
+          ? exam.before
+          : `This message is waiting for you and will open on ${formatDateReadable(exam.date)} at 00:01 on your local phone time.`;
+
+        const card = document.createElement('article');
+        card.className = 'exam-card';
+        card.innerHTML = `
+          <div class="top">
+            <div>
+              <div class="date">${exam.day} · ${formatDateReadable(exam.date)}</div>
+              <div class="subject">${exam.subject}</div>
+            </div>
+            <div class="status">${statusLabel(unlocked, isToday)}</div>
+          </div>
+          <div class="small-note">${helperText(unlocked, exam, isToday)}</div>
+          <div class="btn-row">
+            <button class="primary" data-type="before" data-index="${i}" ${unlocked ? '' : 'disabled style="opacity:.45;cursor:not-allowed"'}>Read before exam</button>
+            <button class="secondary" data-type="after" data-index="${i}" ${unlocked ? '' : 'disabled style="opacity:.45;cursor:not-allowed"'}>Read after exam</button>
+          </div>
+          <div class="message show" id="msg-${i}">
+            <div class="message-title">${defaultTitle}</div>
+            <div>${defaultBody}</div>
+          </div>
+        `;
+        examGrid.appendChild(card);
+      });
+
+      document.querySelectorAll('button[data-index]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          const idx = Number(btn.dataset.index);
+          const type = btn.dataset.type;
+          const msg = document.getElementById(`msg-${idx}`);
+          msg.classList.add('show');
+          msg.innerHTML = `
+            <div class="message-title">${type === 'before' ? 'Before exam' : 'After exam'}</div>
+            <div>${type === 'before' ? exams[idx].before : exams[idx].after}</div>
+          `;
+          msg.scrollIntoView({behavior:'smooth', block:'nearest'});
+        });
+      });
+    }
+
+    function updateCountdown(){
+      const now = new Date();
+      const upcoming = exams
+        .map(exam => ({ ...exam, unlockAt: examUnlockTime(exam.date) }))
+        .find(exam => exam.unlockAt > now);
+      const nextExamText = document.getElementById('nextExamText');
+
+      if(!upcoming){
+        document.getElementById('days').textContent = '0';
+        document.getElementById('hours').textContent = '0';
+        document.getElementById('mins').textContent = '0';
+        document.getElementById('secs').textContent = '0';
+        nextExamText.textContent = 'All exam letters are already open.';
+        return;
+      }
+
+      const diff = Math.max(0, upcoming.unlockAt - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('mins').textContent = mins;
+      document.getElementById('secs').textContent = secs;
+      nextExamText.innerHTML = `Next letter opens for <strong>${upcoming.subject}</strong><br>${upcoming.day} · ${formatDateReadable(upcoming.date)} at 00:01 on her local phone time.`;
+    }
+
+    function updateFinalCard(){
+      const finalLocked = document.getElementById('finalLockedState');
+      const finalOpen = document.getElementById('finalOpenState');
+      const finalUnlockText = document.getElementById('finalUnlockText');
+      const unlocked = isFinalUnlocked();
+
+      if (unlocked) {
+        finalLocked.style.display = 'none';
+        finalOpen.style.display = 'block';
+      } else {
+        finalLocked.style.display = 'block';
+        finalOpen.style.display = 'none';
+        finalUnlockText.textContent = 'It will open on 4 May 2026 at 13:00 on your local phone time, after your last exam is over.';
+      }
+    }
+
+    function refreshAll(){
+      buildCards();
+      updateCountdown();
+      updateFinalCard();
+    }
+
+    refreshAll();
+    setInterval(refreshAll, 1000);
+  </script>
+</body>
+</html>
